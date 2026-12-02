@@ -1,7 +1,7 @@
 // 每次发版更新静态资源后，只需递增此版本号：
 //   1. 自动清空老访客浏览器中的旧版 CacheStorage；
 //   2. 同源回源请求自动附加 `?_v=${CACHE_VERSION}` 并绕过本地磁盘缓存，直接穿透 Cloudflare 旧边缘缓存（无需去后台手动点 Purge）！
-const CACHE_VERSION = 'v2.2.2';
+const CACHE_VERSION = 'v2.2.3';
 const CACHE_NAME = `tukuai-smart-cache-${CACHE_VERSION}`;
 
 /**
@@ -64,6 +64,7 @@ self.addEventListener('fetch', event => {
     const url = new URL(req.url);
 
     // 【直接放行项】非 GET 请求、浏览器插件、统计探针、实时接口，以及 R2 云端媒体桶：
+    //   · daily.xn--udsye.art：交由 Cloudflare Worker 边缘缓存控制技术博客动态更新
     //   · music.xn--udsye.art：交由浏览器原生 <audio> HTTP 206 Range 流式缓冲，秒拖进度且兼容 Safari
     //   · roms.xn--udsye.art ：交由 EmulatorJS 原生 XHR 进度条下载并存入其自带的 IndexedDB（EmulatorJS-roms），避免 CacheStorage 双倍占用存储
     if (req.method !== 'GET' ||
@@ -72,6 +73,7 @@ self.addEventListener('fetch', event => {
         url.hostname.includes('google-analytics.com') ||
         url.hostname.includes('googletagmanager.com') ||
         url.hostname.includes('tukuai-kv') ||
+        url.hostname === 'daily.xn--udsye.art' ||
         url.hostname === 'music.xn--udsye.art' ||
         url.hostname === 'roms.xn--udsye.art' ||
         url.pathname.includes('/api/') ||
