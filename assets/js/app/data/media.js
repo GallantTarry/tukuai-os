@@ -69,7 +69,7 @@
         track('Girls Like You', 'girls-like-you.mp3'),
         track('Track in Time', 'track-in-time.mp3'),
         track("Cuckoo's Nest Finale", 'cuckoos-nest-finale.mp3'),
-        track('For River', 'for-river.mp3'),
+        track('For River', 'for-river.flac'),
         track('Travelers', 'travelers.flac'),
         track('Mineral Town', 'mineral-town.flac'),
         track('Dragon Quest Overture', 'dragon-quest-overture.flac'),
