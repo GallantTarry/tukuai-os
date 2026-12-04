@@ -82,6 +82,7 @@
         {name: 'qBittorrent', desc: '开源跨平台 BT/磁力下载客户端', url: 'https://github.com/qbittorrent/qBittorrent'},
         {name: 'Spek', desc: '开源音频频谱分析与真假无损检测', url: 'https://www.spek.cc/'},
         {name: 'NVIDIA App', desc: '英伟达显卡驱动与控制中心', url: 'https://www.nvidia.com/en-in/software/nvidia-app/'},
+        {name: 'Indi.blog', desc: '独立博客聚合与发现平台', url: 'https://indi.blog/'},
     ];
 
     // ========================================================================
