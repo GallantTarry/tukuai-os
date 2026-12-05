@@ -81,6 +81,7 @@
         track('Wind Poem', 'wind-poem.mp3'),
         track('Cedar in the Clouds', 'cedar-in-the-clouds.mp3'),
         track('Merry Christmas Mr. Lawrence', 'merry-christmas-mr-lawrence.flac'),
+        track('Kotonoha', 'kotonoha.flac'),
     ];
 
     // ========================================================================
