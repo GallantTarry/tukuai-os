@@ -83,6 +83,7 @@
         {name: 'Spek', desc: '开源音频频谱分析与真假无损检测', url: 'https://www.spek.cc/'},
         {name: 'NVIDIA App', desc: '英伟达显卡驱动与控制中心', url: 'https://www.nvidia.com/en-in/software/nvidia-app/'},
         {name: 'Indi.blog', desc: '独立博客聚合与发现平台', url: 'https://indi.blog/'},
+        {name: 'Maven Central', desc: 'Maven 中央仓库检索与发布平台', url: 'https://central.sonatype.com/'},
     ];
 
     // ========================================================================
