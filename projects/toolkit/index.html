@@ -673,6 +673,39 @@
             margin-bottom: 18px;
         }
 
+        /* 作者寄语面板 */
+        .author-note-box {
+            background: rgba(0, 0, 0, 0.4);
+            border-left: 5px solid var(--text-accent);
+            padding: 35px 40px;
+            border-radius: 0 12px 12px 0;
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            line-height: 2;
+        }
+
+        .author-note-box p {
+            margin-bottom: 18px;
+            text-align: justify;
+        }
+
+        .author-note-box p:last-of-type {
+            margin-bottom: 0;
+        }
+
+        .author-note-highlight {
+            color: #e2e8f0;
+            font-weight: 600;
+        }
+
+        .author-note-sign {
+            margin-top: 24px;
+            text-align: right;
+            color: var(--text-accent);
+            font-size: 0.98rem;
+            letter-spacing: 1px;
+        }
+
         /* 底部 */
         footer {
             text-align: center;
@@ -726,7 +759,8 @@
                 padding: 14px 16px;
             }
 
-            .protocol-box {
+            .protocol-box,
+            .author-note-box {
                 padding: 20px;
                 font-size: 0.95rem;
             }
@@ -1268,6 +1302,23 @@
                     <p>上述版权声明和本许可声明应包含在本软件的所有副本或主要部分中。</p><br>
                     <p>
                         本软件按“原样”提供，没有任何形式的明示或暗示的保证，包括但不限于对适销性、特定用途适用性和非侵权性的保证。在任何情况下，无论是在合同、侵权或其他诉讼中，作者或版权持有人均不对因本软件或本软件的使用或其他交易而产生、引起或与之相关的任何索赔、损害或其他责任负责。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 折叠面板模块 4 -->
+    <section class="ui-panel info-panel">
+        <h2 class="block-heading is-collapsed" onclick="toggleCollapse(this)">作者寄语</h2>
+        <div class="panel-collapse is-collapsed">
+            <div class="collapse-inner">
+                <div class="author-note-box">
+                    <p>我原本特别想做一个中英互译版本，让软件走向全球，但受限于历史遗留问题与个人精力，这样做的工程量很可能会直接翻倍。因此，本软件最终仅保留简体中文，并专注于满足一部分文档处理场景的需求。</p>
+                    <p>这款软件最初名叫“改名助手”，起源于我做招标代理工作时的一项日常任务——改名、上传。系统导出的文件总会在名称里附带一串奇怪的时间戳，说到底，就是后端工程师在交付时根本没考虑到一线的人间疾苦，结果苦到了我。无奈之下，我便开发了“改名助手”，也就是你看到的第一个模块——对应着皮卡丘卡片的“重命名助手”。所以，这个软件的初衷其实很简单，只是为了解决一个部门某项小业务的第三方小工具，聚焦于招标代理。</p>
+                    <p>后来，我将它更名为“代理助手”，希望每一位招标代理的伙伴都能用上我的小助手，并陆续开发了重命名助手、数据校对、搜索助手、导表助手和公告比对。现在回头看真是让人头大，因为它们全都是正儿八经的硬编码，并不具备泛用性。走到这一步时，我又灵机一动：是不是可以把名字改成“ToolKit”，让它服务于所有处理文档的人？于是便有了后面的一系列助手，一直延伸到“编程助手”。如果您并非从事招标代理业务，可以把重命名、数据校对、评分助手、公告比对全部拖入待命板块仓库，这样软件就具备为您服务的泛用性了。至于“粘贴板助手”和“大声密谋”，其实是开发到后期为了凑齐板块数量临时塞进去的……质量可能会差一点，不过凑数是完全够了……</p>
+                    <p>软件将在 1.9.9 版本步入尾声，待 2.0.0 版本再修复一些后续发现的 Bug 后就会停止开发。我把 API Key 的选项留在了设置中，仅保存在您的本地，用于小猫、文化美誉，以及将来你在编程助手里可能会用到的一小部分 API 接口。一方面，这让软件得以完全脱离作者独立运行；另一方面，也关乎我所理解的程序艺术——将软件的主动选择权交还给用户。没有什么比“授人以渔”更快乐了，大家一起钓鱼，是多么快乐的事情呀。</p>
+                    <p>最后，我想表达一下自己对软件的看法。我并不是专业做客户端软件的，而是一个写后端和 C 语言的“古老土著人”，实在没办法了才开始折腾桌面软件。在我看来，软件聚焦于艺术感非常重要，因为艺术是经久不衰、历久弥香的。但如果站在企业的角度来看，完全靠纯 API 处理各项业务并不现实；就当前这个时间节点而言，用硬编码配合 API 处理一部分变量才是切实可行的方案——它不需要租赁昂贵的服务器，也不需要烧掉海量的 Token，这种追求利润最大化的模式确实是企业的最优选。这也正是本软件最后一个模块“编程助手”的核心理念：<span class="author-note-highlight">硬编码配合 AI 处理——可变的即是长久的，用户自己想要的，才是我想要的。</span></p>
+                    <div class="author-note-sign">—— 土块（GallantTarry）</div>
                 </div>
             </div>
         </div>
