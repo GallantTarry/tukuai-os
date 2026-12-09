@@ -88,6 +88,7 @@
             font-family: var(--font-body);
             line-height: 1.7;
             min-height: 100vh;
+            min-height: 100dvh;
             display: flex;
             flex-direction: column;
             overflow-x: hidden;
@@ -220,6 +221,7 @@
             background: var(--crimson);
             box-shadow: 0 0 8px rgba(226, 41, 79, 0.65);
             animation: wax-pulse 2.6s ease-in-out infinite;
+            flex-shrink: 0;
         }
 
         @keyframes wax-pulse {
@@ -516,6 +518,7 @@
             color: var(--ink);
             min-height: 96px;
             white-space: pre-line;
+            overflow-wrap: anywhere;
         }
 
         .specimen-prose::first-letter {
@@ -568,6 +571,7 @@
             text-transform: uppercase;
             text-decoration: none;
             cursor: pointer;
+            white-space: nowrap;
             transition: all 0.24s ease;
         }
 
@@ -631,28 +635,52 @@
         }
 
         /* ==========================================================================
-           Mobile Responsive Adaptation
+           Touch Device Tactile Feedback (No Sticky Hover)
+           ========================================================================== */
+        @media (hover: none) {
+            .nav-pill:hover,
+            .btn-primary:hover,
+            .btn-mini:hover:not(:disabled) {
+                transform: none;
+            }
+
+            .nav-pill:active,
+            .btn-primary:active,
+            .btn-mini:active:not(:disabled),
+            .scent-chip:active {
+                transform: scale(0.97);
+            }
+        }
+
+        /* ==========================================================================
+           Mobile & Tablet Responsive Adaptation
            ========================================================================== */
         @media (max-width: 780px) {
             header.nav-header {
-                padding: 12px 16px;
+                padding: calc(12px + env(safe-area-inset-top)) calc(18px + env(safe-area-inset-right)) 12px calc(18px + env(safe-area-inset-left));
+            }
+
+            .brand-mark {
+                gap: 10px;
             }
 
             .brand-mark img {
-                width: 30px;
-                height: 30px;
-                border-radius: 8px;
+                width: 32px;
+                height: 32px;
+                border-radius: 9px;
             }
 
             .brand-word {
-                font-size: 0.92rem;
+                font-size: 0.94rem;
                 letter-spacing: 0.18em;
             }
 
             .nav-pill {
-                padding: 7px 12px;
-                font-size: 0.64rem;
-                letter-spacing: 0.12em;
+                min-height: 36px;
+                padding: 7px 14px;
+                font-size: 0.68rem;
+                letter-spacing: 0.13em;
+                gap: 7px;
             }
 
             .nav-pill-tag {
@@ -660,11 +688,11 @@
             }
 
             main.page-shell {
-                padding: 28px 16px 48px;
+                padding: 26px 18px 44px;
             }
 
             .hero {
-                padding: 10px 0 20px;
+                padding: 6px 0 18px;
             }
 
             .hero-emblem {
@@ -673,50 +701,174 @@
                 margin-bottom: 16px;
             }
 
+            .hero-title {
+                font-size: clamp(2.15rem, 9vw, 2.85rem);
+                letter-spacing: 0.2em;
+                text-indent: 0.2em;
+                margin-bottom: 12px;
+            }
+
+            .hero-subtitle {
+                font-size: 1.12rem;
+                line-height: 1.58;
+                margin-bottom: 24px;
+                padding: 0 4px;
+            }
+
             .cta-row {
-                max-width: 290px;
-                margin: 0 auto 16px;
+                width: 100%;
+                max-width: 332px;
+                margin: 0 auto 14px;
             }
 
             .btn-primary {
                 width: 100%;
+                min-height: 48px;
+                padding: 13px 22px;
+                font-size: 0.74rem;
+                letter-spacing: 0.14em;
+                white-space: nowrap;
+            }
+
+            .hero-whisper {
+                font-size: 0.92rem;
             }
 
             .divider {
-                margin: 26px 0 28px;
+                margin: 26px 0;
             }
 
             .specimen-frame {
-                padding: 24px 20px 22px;
+                padding: 22px 18px 20px;
+            }
+
+            .specimen-frame::before {
+                inset: 6px;
+            }
+
+            .specimen-top {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+                padding-bottom: 14px;
+                margin-bottom: 18px;
+            }
+
+            .scent-strip {
+                width: 100%;
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+                gap: 8px;
+                padding: 2px 0;
+            }
+
+            .scent-strip::-webkit-scrollbar {
+                display: none;
+            }
+
+            .scent-chip {
+                flex: 0 0 auto;
+                min-height: 34px;
+                padding: 5px 14px;
+                font-size: 0.96rem;
+            }
+
+            .specimen-tags {
+                gap: 7px;
+                margin-bottom: 14px;
+            }
+
+            .bloom-pill {
+                font-size: 0.88rem;
+                padding: 3px 11px;
             }
 
             .specimen-prose {
-                font-size: 1.1rem;
+                font-size: 1.12rem;
                 line-height: 1.84;
+                min-height: 84px;
             }
 
             .specimen-prose::first-letter {
-                font-size: 2.6rem;
+                font-size: 2.55rem;
+                padding: 5px 9px 0 0;
+            }
+
+            .specimen-foot {
+                margin-top: 22px;
+                padding-top: 16px;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 14px;
+            }
+
+            .specimen-meta {
+                font-size: 0.92rem;
+                text-align: center;
             }
 
             .specimen-actions {
                 width: 100%;
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 10px;
             }
 
             .btn-mini {
-                flex: 1;
+                min-height: 44px;
+                padding: 11px 14px;
+                font-size: 0.68rem;
+                letter-spacing: 0.12em;
                 justify-content: center;
+                text-align: center;
+            }
+
+            footer {
+                padding: 20px 18px calc(28px + env(safe-area-inset-bottom));
+            }
+
+            .footer-copy {
+                font-size: 0.84rem;
+                line-height: 1.6;
             }
         }
 
-        @media (max-width: 440px) {
-            .nav-actions {
-                gap: 6px;
+        @media (max-width: 520px) {
+            .hero-emblem {
+                width: 122px;
+                height: 122px;
             }
 
-            .nav-pill {
-                padding: 6px 10px;
-                font-size: 0.6rem;
+            .specimen-frame {
+                padding: 20px 16px 18px;
+            }
+
+            .specimen-actions {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .btn-mini {
+                min-height: 46px;
+                padding: 12px 18px;
+                font-size: 0.72rem;
+                letter-spacing: 0.15em;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .hero-title {
+                font-size: 2rem;
+                letter-spacing: 0.16em;
+                text-indent: 0.16em;
+            }
+
+            .btn-primary {
+                font-size: 0.68rem;
+                letter-spacing: 0.11em;
+                padding: 13px 16px;
             }
         }
     </style>
