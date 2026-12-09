@@ -28,7 +28,7 @@ Sablet is **not** a dating service, **not** a love-letter courier, and **not** a
 - **Keep or Set Aside**: Save moving pages into your browser-local **Personal Folio** (`localStorage`, exportable as `.txt`) or discreetly tap **Set Aside** if a page feels out of place.
 
 ### Writing — *Leave a Page*
-- Open the writing desk and compose between 10 and 3,000 characters. Drafts are automatically preserved locally while you write.
+- Open the writing desk and compose between 15 and 3,000 characters. Drafts are automatically preserved locally while you write.
 - Click **Seal for the Cat** to fold and release your page into the world. No tracking, no reply thread, no vanity metrics.
 
 ---

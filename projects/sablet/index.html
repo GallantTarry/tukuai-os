@@ -32,11 +32,11 @@
             "operatingSystem": "Web",
             "url": "https://xn--udsye.art/projects/sablet/",
             "sameAs": [
-                "https://sablet.xn--udsye.art/",
-                "https://github.com/GallantTarry/sablet"
+                "https://sablet.xn--udsye.art/"
             ],
             "image": "https://xn--udsye.art/projects/sablet/imgs/music-cover.png",
             "description": "An anonymous reading room curated by a silent black cat. Wholly anonymous, one-way, permanent notes moderated by open-source AI on Cloudflare Edge.",
+            "license": "https://www.apache.org/licenses/LICENSE-2.0",
             "author": {
                 "@type": "Person",
                 "name": "TuKuai (土块)"
@@ -46,26 +46,23 @@
     <style>
         :root {
             --vellum: #F6F2EB;
-            --vellum-deep: #EFE9DF;
             --paper: #FCFBF8;
             --ink: #12151A;
             --ink-soft: #2D323A;
             --ink-muted: #666A73;
-            --ink-faint: #8E929B;
+            --ink-faint: #91959E;
             --rose: #FF93AF;
-            --rose-soft: rgba(255, 147, 175, 0.22);
             --crimson: #E2294F;
             --crimson-deep: #BE1D3F;
             --rule: rgba(18, 21, 26, 0.13);
             --rule-soft: rgba(18, 21, 26, 0.08);
             --rule-strong: rgba(18, 21, 26, 0.24);
-            --shadow-card: 0 22px 50px rgba(18, 21, 26, 0.06), 0 4px 12px rgba(18, 21, 26, 0.04);
-            --shadow-btn: 0 12px 26px rgba(18, 21, 26, 0.15);
+            --shadow-card: 0 24px 60px rgba(18, 21, 26, 0.06), 0 4px 14px rgba(18, 21, 26, 0.035);
+            --shadow-btn: 0 12px 28px rgba(18, 21, 26, 0.15);
 
             --font-display: "Cinzel", Georgia, "Times New Roman", serif;
             --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
             --font-body: "EB Garamond", Georgia, "Times New Roman", serif;
-            --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
         }
 
         *, *::before, *::after {
@@ -81,19 +78,33 @@
         }
 
         body {
+            position: relative;
             background-color: var(--vellum);
             background-image:
-                radial-gradient(ellipse 80% 55% at 50% -10%, rgba(255, 255, 255, 0.85) 0%, transparent 65%),
-                radial-gradient(circle at 86% 18%, rgba(255, 147, 175, 0.11) 0%, transparent 38%),
-                radial-gradient(circle at 14% 72%, rgba(18, 21, 26, 0.035) 0%, transparent 44%);
+                    radial-gradient(ellipse 80% 55% at 50% -10%, rgba(255, 255, 255, 0.85) 0%, transparent 65%),
+                    radial-gradient(circle at 86% 18%, rgba(255, 147, 175, 0.11) 0%, transparent 38%),
+                    radial-gradient(circle at 14% 72%, rgba(18, 21, 26, 0.035) 0%, transparent 44%);
             color: var(--ink);
             font-family: var(--font-body);
             line-height: 1.7;
             min-height: 100vh;
+            display: flex;
+            flex-direction: column;
             overflow-x: hidden;
             -webkit-font-smoothing: antialiased;
             scrollbar-width: thin;
             scrollbar-color: rgba(226, 41, 79, 0.45) var(--vellum);
+        }
+
+        /* Subtle fine-press paper grain */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.028;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
         }
 
         ::-webkit-scrollbar {
@@ -115,7 +126,7 @@
         }
 
         /* ==========================================================================
-           Top Sticky Fine-Press Header
+           Top Sticky Fine-Press Header (Ecosystem Standard)
            ========================================================================== */
         header.nav-header {
             position: sticky;
@@ -201,52 +212,63 @@
             letter-spacing: 0.1em;
         }
 
-        .nav-pill-primary {
-            background: var(--ink);
-            color: var(--paper);
-            border-color: var(--ink);
-        }
-
-        .nav-pill-primary:hover {
-            background: #1f242c;
-            border-color: #1f242c;
-            color: #ffffff;
-        }
-
-        .nav-dot {
+        .nav-dot,
+        .wax-dot {
             width: 6px;
             height: 6px;
             border-radius: 50%;
             background: var(--crimson);
             box-shadow: 0 0 8px rgba(226, 41, 79, 0.65);
+            animation: wax-pulse 2.6s ease-in-out infinite;
+        }
+
+        @keyframes wax-pulse {
+            0%, 100% { transform: scale(1); opacity: 0.88; }
+            50% { transform: scale(1.22); opacity: 1; }
         }
 
         /* ==========================================================================
-           Main Page Container
+           Main Shell
            ========================================================================== */
-        .page-shell {
-            max-width: 960px;
+        main.page-shell {
+            position: relative;
+            z-index: 1;
+            flex: 1;
+            width: 100%;
+            max-width: 780px;
             margin: 0 auto;
-            padding: 56px 24px 72px;
+            padding: 46px 24px 64px;
+        }
+
+        @keyframes rise-in {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         /* ==========================================================================
-           Hero Showcase
+           Hero
            ========================================================================== */
         .hero {
             text-align: center;
-            padding: 10px 0 46px;
+            padding: 12px 0 26px;
+            animation: rise-in 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
         }
 
         .hero-emblem {
             position: relative;
-            width: 176px;
-            height: 176px;
-            margin: 0 auto 24px;
+            width: 164px;
+            height: 164px;
+            margin: 0 auto 22px;
             display: flex;
             align-items: center;
             justify-content: center;
-            animation: cat-hover 5.4s ease-in-out infinite;
+            animation: cat-hover 5.6s ease-in-out infinite;
         }
 
         .hero-emblem::before {
@@ -254,7 +276,7 @@
             position: absolute;
             inset: 14px;
             border-radius: 50%;
-            background: radial-gradient(circle, rgba(255, 147, 175, 0.26) 0%, rgba(255, 147, 175, 0) 70%);
+            background: radial-gradient(circle, rgba(255, 147, 175, 0.28) 0%, rgba(255, 147, 175, 0) 70%);
             z-index: 0;
         }
 
@@ -272,21 +294,12 @@
             50% { transform: translateY(-7px); }
         }
 
-        .hero-kicker {
-            font-family: var(--font-display);
-            font-size: 0.72rem;
-            letter-spacing: 0.34em;
-            text-transform: uppercase;
-            color: var(--ink-muted);
-            margin-bottom: 10px;
-        }
-
         .hero-title {
             font-family: var(--font-display);
-            font-size: clamp(2.5rem, 6vw, 4.1rem);
+            font-size: clamp(2.4rem, 6vw, 3.85rem);
             font-weight: 400;
-            letter-spacing: 0.22em;
-            text-indent: 0.22em;
+            letter-spacing: 0.24em;
+            text-indent: 0.24em;
             line-height: 1.1;
             color: var(--ink);
             margin-bottom: 14px;
@@ -295,66 +308,18 @@
         .hero-subtitle {
             font-family: var(--font-serif);
             font-style: italic;
-            font-size: clamp(1.18rem, 2.5vw, 1.52rem);
+            font-size: clamp(1.16rem, 2.5vw, 1.44rem);
             color: var(--ink-soft);
-            max-width: 600px;
-            margin: 0 auto 24px;
-            line-height: 1.5;
+            max-width: 520px;
+            margin: 0 auto 30px;
+            line-height: 1.55;
         }
 
-        /* Live Edge Telemetry Strip */
-        .telemetry-row {
-            display: inline-flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 28px;
-        }
-
-        .telemetry-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 6px 14px;
-            border-radius: 999px;
-            background: rgba(252, 251, 248, 0.78);
-            border: 1px solid var(--rule);
-            font-size: 0.85rem;
-            color: var(--ink-muted);
-        }
-
-        .telemetry-pill strong {
-            font-family: var(--font-display);
-            font-size: 0.72rem;
-            font-weight: 500;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            color: var(--ink);
-        }
-
-        .telemetry-pill .live-dot {
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: var(--crimson);
-            box-shadow: 0 0 0 3px rgba(226, 41, 79, 0.16);
-            animation: wax-pulse 2.4s ease-in-out infinite;
-        }
-
-        @keyframes wax-pulse {
-            0%, 100% { transform: scale(1); opacity: 0.9; }
-            50% { transform: scale(1.22); opacity: 1; }
-        }
-
-        /* Hero CTA Buttons */
         .cta-row {
             display: flex;
-            flex-wrap: wrap;
             justify-content: center;
             align-items: center;
-            gap: 12px;
-            margin-bottom: 24px;
+            margin-bottom: 18px;
         }
 
         .btn-primary {
@@ -362,70 +327,36 @@
             align-items: center;
             justify-content: center;
             gap: 10px;
-            padding: 14px 30px;
+            padding: 14px 34px;
             border-radius: 999px;
             background: var(--ink);
             color: var(--paper);
             border: 1px solid var(--ink);
             text-decoration: none;
             font-family: var(--font-display);
-            font-size: 0.78rem;
-            letter-spacing: 0.18em;
+            font-size: 0.76rem;
+            letter-spacing: 0.19em;
             text-transform: uppercase;
             box-shadow: var(--shadow-btn);
-            transition: all 0.25s ease;
-            cursor: pointer;
+            transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.22s ease, box-shadow 0.26s ease;
         }
 
         .btn-primary:hover {
-            background: #1f242c;
+            background: #1e232b;
             transform: translateY(-2px);
-            box-shadow: 0 16px 32px rgba(18, 21, 26, 0.2);
+            box-shadow: 0 18px 34px rgba(18, 21, 26, 0.2);
         }
 
-        .btn-secondary {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            padding: 13px 26px;
-            border-radius: 999px;
-            background: rgba(252, 251, 248, 0.8);
-            color: var(--ink);
-            border: 1px solid var(--rule-strong);
-            text-decoration: none;
-            font-family: var(--font-display);
-            font-size: 0.76rem;
-            letter-spacing: 0.16em;
-            text-transform: uppercase;
-            transition: all 0.25s ease;
-            cursor: pointer;
+        .btn-primary:active {
+            transform: translateY(0);
         }
 
-        .btn-secondary:hover {
-            background: var(--paper);
-            border-color: var(--ink);
-            transform: translateY(-2px);
-        }
-
-        .domain-note {
+        .hero-whisper {
             font-family: var(--font-serif);
             font-style: italic;
             font-size: 0.96rem;
             color: var(--ink-faint);
-        }
-
-        .domain-note a {
-            color: var(--ink-muted);
-            text-decoration: none;
-            border-bottom: 1px solid var(--rule);
-            padding-bottom: 1px;
-            transition: color 0.2s, border-color 0.2s;
-        }
-
-        .domain-note a:hover {
-            color: var(--crimson);
-            border-color: var(--crimson);
+            letter-spacing: 0.02em;
         }
 
         /* ==========================================================================
@@ -435,51 +366,32 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 16px;
-            margin: 42px 0;
-            color: var(--ink-faint);
+            gap: 18px;
+            margin: 34px 0 38px;
+            animation: rise-in 0.9s 0.1s cubic-bezier(0.22, 1, 0.36, 1) both;
         }
 
         .divider::before,
         .divider::after {
             content: "";
             flex: 1;
-            max-width: 180px;
+            max-width: 150px;
             height: 1px;
             background: linear-gradient(90deg, transparent, var(--rule-strong), transparent);
         }
 
         .divider span {
             font-family: var(--font-serif);
-            font-size: 1.1rem;
+            font-size: 1.08rem;
             color: var(--crimson);
-            opacity: 0.75;
+            opacity: 0.72;
         }
 
         /* ==========================================================================
-           Stationery Specimen Card (Live Preview from sablet.xn--udsye.art)
+           Live Stationery Specimen
            ========================================================================== */
-        .section-head {
-            text-align: center;
-            margin-bottom: 24px;
-        }
-
-        .section-kicker {
-            font-family: var(--font-display);
-            font-size: 0.68rem;
-            letter-spacing: 0.28em;
-            text-transform: uppercase;
-            color: var(--crimson);
-            margin-bottom: 6px;
-        }
-
-        .section-title {
-            font-family: var(--font-display);
-            font-size: clamp(1.35rem, 3vw, 1.85rem);
-            font-weight: 400;
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-            color: var(--ink);
+        .specimen-section {
+            animation: rise-in 0.95s 0.18s cubic-bezier(0.22, 1, 0.36, 1) both;
         }
 
         .specimen-frame {
@@ -487,8 +399,9 @@
             background: var(--paper);
             border: 1px solid var(--rule-strong);
             border-radius: 6px;
-            padding: 36px 40px 32px;
+            padding: 36px 42px 30px;
             box-shadow: var(--shadow-card);
+            transition: box-shadow 0.35s ease;
         }
 
         .specimen-frame::before {
@@ -508,17 +421,17 @@
             justify-content: space-between;
             gap: 12px;
             padding-bottom: 18px;
-            margin-bottom: 22px;
+            margin-bottom: 24px;
             border-bottom: 1px solid var(--rule-soft);
         }
 
         .specimen-label {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
+            gap: 9px;
             font-family: var(--font-display);
-            font-size: 0.7rem;
-            letter-spacing: 0.2em;
+            font-size: 0.68rem;
+            letter-spacing: 0.22em;
             text-transform: uppercase;
             color: var(--ink-muted);
         }
@@ -527,7 +440,7 @@
             display: flex;
             flex-wrap: wrap;
             align-items: center;
-            gap: 8px;
+            gap: 7px;
         }
 
         .scent-chip {
@@ -538,7 +451,7 @@
             font-family: var(--font-serif);
             font-style: italic;
             font-size: 0.96rem;
-            padding: 4px 13px;
+            padding: 3px 13px 4px;
             border-radius: 999px;
             cursor: pointer;
             transition: all 0.22s ease;
@@ -554,6 +467,15 @@
             background: var(--ink);
             border-color: var(--ink);
             color: var(--paper);
+        }
+
+        .specimen-body {
+            transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .specimen-body.is-loading {
+            opacity: 0.28;
+            transform: translateY(4px);
         }
 
         .specimen-tags {
@@ -589,43 +511,38 @@
 
         .specimen-prose {
             font-family: var(--font-body);
-            font-size: 1.2rem;
+            font-size: 1.24rem;
             line-height: 1.92;
             color: var(--ink);
-            min-height: 92px;
-            transition: opacity 0.25s ease;
+            min-height: 96px;
             white-space: pre-line;
-        }
-
-        .specimen-prose.is-loading {
-            opacity: 0.42;
         }
 
         .specimen-prose::first-letter {
             float: left;
             font-family: var(--font-display);
-            font-size: 3.1rem;
-            line-height: 0.86;
+            font-size: 3.15rem;
+            line-height: 0.85;
             padding: 6px 10px 0 0;
             color: var(--ink);
         }
 
         .specimen-foot {
             position: relative;
-            margin-top: 24px;
+            margin-top: 26px;
             padding-top: 18px;
             border-top: 1px solid var(--rule-soft);
             display: flex;
             flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
-            gap: 12px;
+            gap: 14px;
         }
 
         .specimen-meta {
             font-family: var(--font-serif);
             font-style: italic;
-            font-size: 0.95rem;
+            font-size: 0.96rem;
             color: var(--ink-faint);
         }
 
@@ -651,208 +568,53 @@
             text-transform: uppercase;
             text-decoration: none;
             cursor: pointer;
-            transition: all 0.22s ease;
+            transition: all 0.24s ease;
         }
 
-        .btn-mini:hover {
+        .btn-mini:hover:not(:disabled) {
             border-color: var(--ink);
             background: var(--ink);
             color: var(--paper);
+            transform: translateY(-1px);
+        }
+
+        .btn-mini:disabled {
+            opacity: 0.55;
+            cursor: default;
         }
 
         .btn-mini-wax {
-            border-color: rgba(226, 41, 79, 0.35);
+            border-color: rgba(226, 41, 79, 0.34);
             color: var(--crimson-deep);
             background: rgba(255, 147, 175, 0.12);
         }
 
-        .btn-mini-wax:hover {
+        .btn-mini-wax:hover:not(:disabled) {
             border-color: var(--crimson);
             background: var(--crimson);
             color: #ffffff;
+            box-shadow: 0 8px 20px rgba(226, 41, 79, 0.2);
         }
 
         /* ==========================================================================
-           Four Pillars Grid
-           ========================================================================== */
-        .pillars-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 18px;
-        }
-
-        .pillar-card {
-            position: relative;
-            background: rgba(252, 251, 248, 0.85);
-            border: 1px solid var(--rule);
-            border-radius: 6px;
-            padding: 26px 26px 24px;
-            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-        }
-
-        .pillar-card:hover {
-            transform: translateY(-2px);
-            border-color: var(--rule-strong);
-            box-shadow: 0 14px 32px rgba(18, 21, 26, 0.06);
-        }
-
-        .pillar-num {
-            font-family: var(--font-display);
-            font-size: 0.72rem;
-            letter-spacing: 0.24em;
-            color: var(--crimson);
-            margin-bottom: 8px;
-        }
-
-        .pillar-card h3 {
-            font-family: var(--font-display);
-            font-size: 0.98rem;
-            font-weight: 500;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            color: var(--ink);
-            margin-bottom: 10px;
-        }
-
-        .pillar-card p {
-            font-size: 1.03rem;
-            color: var(--ink-soft);
-            line-height: 1.72;
-        }
-
-        /* ==========================================================================
-           Edge Architecture & Free-Tier Capacity Ledger
-           ========================================================================== */
-        .arch-flow {
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 12px;
-            margin-bottom: 22px;
-        }
-
-        .arch-node {
-            background: rgba(252, 251, 248, 0.85);
-            border: 1px solid var(--rule);
-            border-radius: 6px;
-            padding: 18px 16px;
-            text-align: center;
-        }
-
-        .arch-step {
-            font-family: var(--font-mono);
-            font-size: 0.68rem;
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-            color: var(--crimson);
-            margin-bottom: 6px;
-        }
-
-        .arch-name {
-            font-family: var(--font-display);
-            font-size: 0.84rem;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            color: var(--ink);
-            margin-bottom: 6px;
-        }
-
-        .arch-desc {
-            font-size: 0.9rem;
-            color: var(--ink-muted);
-            line-height: 1.5;
-        }
-
-        .ledger-wrap {
-            background: var(--paper);
-            border: 1px solid var(--rule);
-            border-radius: 6px;
-            overflow-x: auto;
-            box-shadow: var(--shadow-card);
-        }
-
-        table.ledger {
-            width: 100%;
-            border-collapse: collapse;
-            text-align: left;
-            font-size: 0.98rem;
-        }
-
-        table.ledger th {
-            font-family: var(--font-display);
-            font-size: 0.68rem;
-            font-weight: 500;
-            letter-spacing: 0.16em;
-            text-transform: uppercase;
-            color: var(--ink-muted);
-            padding: 14px 18px;
-            background: rgba(239, 233, 223, 0.55);
-            border-bottom: 1px solid var(--rule);
-            white-space: nowrap;
-        }
-
-        table.ledger td {
-            padding: 13px 18px;
-            border-bottom: 1px solid var(--rule-soft);
-            color: var(--ink-soft);
-        }
-
-        table.ledger tr:last-child td {
-            border-bottom: none;
-        }
-
-        table.ledger td:first-child {
-            font-family: var(--font-display);
-            font-size: 0.78rem;
-            letter-spacing: 0.08em;
-            color: var(--ink);
-            white-space: nowrap;
-        }
-
-        table.ledger td.cap-strong {
-            color: var(--ink);
-            font-weight: 500;
-        }
-
-        /* ==========================================================================
-           Footer (Aligned with TuKuai OS Project Showcases)
+           Colophon Footer
            ========================================================================== */
         footer {
+            position: relative;
+            z-index: 1;
             border-top: 1px solid var(--rule);
-            padding: 28px 20px 36px;
+            padding: 24px 20px 32px;
             text-align: center;
-            color: var(--ink-muted);
-            font-size: 0.94rem;
-        }
-
-        .footer-links {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 18px;
-            margin-bottom: 12px;
-            font-family: var(--font-display);
-            font-size: 0.7rem;
-            letter-spacing: 0.16em;
-            text-transform: uppercase;
-        }
-
-        .footer-links a {
-            color: var(--ink-soft);
-            text-decoration: none;
-            transition: color 0.2s ease;
-        }
-
-        .footer-links a:hover {
-            color: var(--crimson);
         }
 
         .footer-copy {
             display: inline-flex;
+            flex-wrap: wrap;
             align-items: center;
             justify-content: center;
             gap: 6px;
             color: var(--ink-faint);
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             letter-spacing: 0.04em;
         }
 
@@ -861,10 +623,11 @@
             text-decoration: none;
             display: inline-flex;
             align-items: center;
+            transition: color 0.2s ease;
         }
 
         .footer-copy a:hover {
-            color: var(--ink);
+            color: var(--crimson);
         }
 
         /* ==========================================================================
@@ -896,22 +659,31 @@
                 display: none;
             }
 
-            .page-shell {
-                padding: 32px 16px 52px;
+            main.page-shell {
+                padding: 28px 16px 48px;
+            }
+
+            .hero {
+                padding: 10px 0 20px;
             }
 
             .hero-emblem {
-                width: 136px;
-                height: 136px;
-                margin-bottom: 18px;
+                width: 132px;
+                height: 132px;
+                margin-bottom: 16px;
             }
 
             .cta-row {
-                flex-direction: column;
-                align-items: stretch;
-                max-width: 310px;
-                margin-left: auto;
-                margin-right: auto;
+                max-width: 290px;
+                margin: 0 auto 16px;
+            }
+
+            .btn-primary {
+                width: 100%;
+            }
+
+            .divider {
+                margin: 26px 0 28px;
             }
 
             .specimen-frame {
@@ -919,28 +691,25 @@
             }
 
             .specimen-prose {
-                font-size: 1.08rem;
-                line-height: 1.82;
+                font-size: 1.1rem;
+                line-height: 1.84;
             }
 
             .specimen-prose::first-letter {
                 font-size: 2.6rem;
             }
 
-            .pillars-grid {
-                grid-template-columns: 1fr;
+            .specimen-actions {
+                width: 100%;
             }
 
-            .arch-flow {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
+            .btn-mini {
+                flex: 1;
+                justify-content: center;
             }
         }
 
         @media (max-width: 440px) {
-            .arch-flow {
-                grid-template-columns: 1fr;
-            }
-
             .nav-actions {
                 gap: 6px;
             }
@@ -952,7 +721,7 @@
         }
     </style>
 </head>
-<body>
+<body id="top">
 
 <header class="nav-header">
     <a class="brand-mark" href="#top" aria-label="Sablet Top">
@@ -962,210 +731,76 @@
 
     <div class="nav-actions">
         <a href="docs/manual.md" download="Sablet_Manual.md" class="nav-pill" title="Download User Manual & Architecture Guide">
+            <span class="nav-dot" aria-hidden="true"></span>
             Manual
             <span class="nav-pill-tag">MD</span>
-        </a>
-        <a href="https://sablet.xn--udsye.art/" target="_blank" rel="noopener noreferrer" class="nav-pill nav-pill-primary">
-            <span class="nav-dot" aria-hidden="true"></span>
-            Open Room
         </a>
     </div>
 </header>
 
-<main class="page-shell" id="top">
+<main class="page-shell">
     <!-- Hero -->
     <section class="hero">
         <div class="hero-emblem">
             <img src="imgs/sablet-cat.svg" alt="Sablet — Silent Black Cat Carrying a Sealed Pink Envelope">
         </div>
 
-        <p class="hero-kicker">TuKuai · Original Web Edition</p>
         <h1 class="hero-title">SABLET</h1>
         <p class="hero-subtitle">
-            An anonymous reading room curated by a silent black cat — where permanent pages drift from stranger to stranger without noise, replies, or metrics.
+            An anonymous reading room curated by a silent black cat — permanent pages drifting from stranger to stranger, without replies or noise.
         </p>
-
-        <div class="telemetry-row" aria-label="Live Reading Room Status">
-            <span class="telemetry-pill">
-                <span class="live-dot" aria-hidden="true"></span>
-                <strong id="stat-status">Edge Live</strong>
-            </span>
-            <span class="telemetry-pill">
-                Archive <strong id="stat-letters">Permanent</strong>
-            </span>
-            <span class="telemetry-pill">
-                Curator <strong>Workers AI · $0/mo</strong>
-            </span>
-        </div>
 
         <div class="cta-row">
             <a href="https://sablet.xn--udsye.art/" target="_blank" rel="noopener noreferrer" class="btn-primary">
                 Enter the Reading Room →
             </a>
-            <a href="https://github.com/GallantTarry/sablet" target="_blank" rel="noopener noreferrer" class="btn-secondary">
-                GitHub Source
-            </a>
         </div>
 
-        <p class="domain-note">
-            Live at <a href="https://sablet.xn--udsye.art/" target="_blank" rel="noopener noreferrer">sablet.土块.art</a> · Zero accounts · Browser-local Personal Folio
+        <p class="hero-whisper">
+            Zero accounts · One-way · Never burned
         </p>
     </section>
 
     <div class="divider" aria-hidden="true"><span>❧</span></div>
 
     <!-- Live Specimen Preview -->
-    <section aria-labelledby="specimen-heading">
-        <div class="section-head">
-            <p class="section-kicker">Live From Cloudflare D1</p>
-            <h2 class="section-title" id="specimen-heading">Scents on the Wind</h2>
-        </div>
-
+    <section class="specimen-section" aria-label="Live Reading Room Specimen">
         <article class="specimen-frame">
             <div class="specimen-top">
-                <span class="specimen-label">Choose a scent or summon at random</span>
+                <span class="specimen-label">
+                    <span class="wax-dot" aria-hidden="true"></span>
+                    <span id="archive-label">Live Archive</span>
+                </span>
                 <div class="scent-strip" id="scent-strip" aria-label="Live Scent Tags">
                     <button type="button" class="scent-chip is-active" data-tag="">any scent</button>
                 </div>
             </div>
 
-            <div class="specimen-tags" id="specimen-tags" aria-live="polite">
-                <span class="bloom-pill">night rain</span>
-                <span class="bloom-pill">quiet eaves</span>
+            <div class="specimen-body" id="specimen-body">
+                <div class="specimen-tags" id="specimen-tags" aria-live="polite">
+                    <span class="bloom-pill">night rain</span>
+                    <span class="bloom-pill">quiet eaves</span>
+                </div>
+
+                <div class="specimen-prose" id="specimen-prose">Somewhere across the city, a porch light stays warm after midnight for no one in particular. Tap below and let the black cat bring a real page from the live archive.</div>
             </div>
 
-            <div class="specimen-prose" id="specimen-prose">Somewhere across the city, a porch light stays warm after midnight for no one in particular. Tap below and let the black cat bring a real page straight from the live archive.</div>
-
             <div class="specimen-foot">
-                <span class="specimen-meta" id="specimen-meta">Live reading room preview · sablet.土块.art</span>
+                <span class="specimen-meta" id="specimen-meta">Sample from sablet.土块.art</span>
                 <div class="specimen-actions">
                     <button type="button" class="btn-mini btn-mini-wax" id="btn-summon">
                         Summon Live Page
                     </button>
                     <a href="https://sablet.xn--udsye.art/" target="_blank" rel="noopener noreferrer" class="btn-mini">
-                        Unseal &amp; Write Full App →
+                        Unseal & Write →
                     </a>
                 </div>
             </div>
         </article>
     </section>
-
-    <div class="divider" aria-hidden="true"><span>❧</span></div>
-
-    <!-- Four Design Pillars -->
-    <section aria-labelledby="pillars-heading">
-        <div class="section-head">
-            <p class="section-kicker">Design Ethos</p>
-            <h2 class="section-title" id="pillars-heading">Quiet by Architecture</h2>
-        </div>
-
-        <div class="pillars-grid">
-            <article class="pillar-card">
-                <div class="pillar-num">I · NOT A SOCIAL FEED</div>
-                <h3>Unperformed Human Prose</h3>
-                <p>Neither a dating app nor a love-letter courier. Removing logins, profiles, likes, comments, and replies dissolves the urge to perform—leaving only calm, honest paragraphs.</p>
-            </article>
-
-            <article class="pillar-card">
-                <div class="pillar-num">II · PERMANENT ARCHIVE</div>
-                <h3>Never Burned, Always Stray</h3>
-                <p>Pages do not expire into smoke. Every worthy note rests permanently in Cloudflare D1 until the cat carries it over the rooftops to another unnamed desk, deduplicated purely in browser storage.</p>
-            </article>
-
-            <article class="pillar-card">
-                <div class="pillar-num">III · OPEN-SOURCE CURATOR</div>
-                <h3>Sniffed Once, Tagged Organically</h3>
-                <p>On submission alone, Cloudflare Workers AI distills 2–3 lowercase poetic tags while consulting the top 25 active tags—allowing organic convergence without locking writers into rigid categories.</p>
-            </article>
-
-            <article class="pillar-card">
-                <div class="pillar-num">IV · HALFWAY SWALLOW</div>
-                <h3>Silent Zero-Maintenance Defense</h3>
-                <p>Pure profanity, spam, or prompt-injection attempts receive the exact same tranquil departure animation yet vanish before touching the database. Combined with 3-reader deduplicated self-cleansing, trolls walk away empty-handed.</p>
-            </article>
-        </div>
-    </section>
-
-    <div class="divider" aria-hidden="true"><span>❧</span></div>
-
-    <!-- Architecture & Free-Tier Capacity -->
-    <section aria-labelledby="arch-heading">
-        <div class="section-head">
-            <p class="section-kicker">Serverless Fine-Press Stack</p>
-            <h2 class="section-title" id="arch-heading">Built to Run Unattended</h2>
-        </div>
-
-        <div class="arch-flow">
-            <div class="arch-node">
-                <div class="arch-step">01 · Edge SPA</div>
-                <div class="arch-name">Zero Frameworks</div>
-                <div class="arch-desc">Pure HTML/CSS/JS + vector SVG emblem served at 0 Worker invocations.</div>
-            </div>
-            <div class="arch-node">
-                <div class="arch-step">02 · Same-Origin</div>
-                <div class="arch-name">Single Worker</div>
-                <div class="arch-desc">Handles /api/* with SHA-256 IP-hash rate limits &amp; automatic pruning.</div>
-            </div>
-            <div class="arch-node">
-                <div class="arch-step">03 · Write Only</div>
-                <div class="arch-name">Workers AI</div>
-                <div class="arch-desc">GLM-4.7-Flash + Gemma-4 fallback (~2.5 Neurons/note, 0 on read).</div>
-            </div>
-            <div class="arch-node">
-                <div class="arch-step">04 · O(1) Index</div>
-                <div class="arch-name">Cloudflare D1</div>
-                <div class="arch-desc">Indexed rand_key pivots + pre-aggregated tags_summary (~29 rows/load).</div>
-            </div>
-        </div>
-
-        <div class="ledger-wrap">
-            <table class="ledger" aria-label="Cloudflare Free-Tier Capacity Estimates">
-                <thead>
-                <tr>
-                    <th>Layer</th>
-                    <th>Free Quota</th>
-                    <th>Sablet Footprint</th>
-                    <th>Estimated Free Capacity</th>
-                </tr>
-                </thead>
-                <tbody>
-                <tr>
-                    <td>Static Assets</td>
-                    <td>Edge-cached, unlimited</td>
-                    <td>0 Worker calls</td>
-                    <td class="cap-strong">Practically unlimited</td>
-                </tr>
-                <tr>
-                    <td>Workers API</td>
-                    <td>100,000 reqs / day</td>
-                    <td>~5 calls / visitor</td>
-                    <td class="cap-strong">~15,000 – 20,000 DAU</td>
-                </tr>
-                <tr>
-                    <td>Workers AI</td>
-                    <td>10,000 Neurons / day</td>
-                    <td>~2.5 Neurons / new note</td>
-                    <td class="cap-strong">~3,500 – 4,000 notes / day</td>
-                </tr>
-                <tr>
-                    <td>D1 Storage &amp; Reads</td>
-                    <td>500 MB · 5M reads / day</td>
-                    <td>~2 KB / note · ~29 reads / load</td>
-                    <td class="cap-strong">~200,000+ permanent pages</td>
-                </tr>
-                </tbody>
-            </table>
-        </div>
-    </section>
 </main>
 
 <footer>
-    <div class="footer-links">
-        <a href="https://sablet.xn--udsye.art/" target="_blank" rel="noopener noreferrer">sablet.土块.art</a>
-        <a href="https://github.com/GallantTarry/sablet" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="docs/manual.md" download="Sablet_Manual.md">Manual (.md)</a>
-        <a href="../../" target="_blank" rel="noopener noreferrer">TuKuai OS</a>
-    </div>
     <p class="footer-copy">
         <a href="../../" target="_blank" rel="noopener noreferrer" aria-label="TuKuai Home">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -1174,7 +809,8 @@
                 <circle cx="12" cy="7" r="4"></circle>
             </svg>
         </a>
-        &copy; 2026 Created by 土块. All rights reserved.
+        <span>© 2026 Created by 土块 ·</span>
+        <a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener noreferrer">Apache-2.0 License</a>
     </p>
 </footer>
 
@@ -1184,11 +820,11 @@
 
         const API_BASE = 'https://sablet.xn--udsye.art';
         const scentStrip = document.getElementById('scent-strip');
+        const bodyEl = document.getElementById('specimen-body');
         const tagsEl = document.getElementById('specimen-tags');
         const proseEl = document.getElementById('specimen-prose');
         const metaEl = document.getElementById('specimen-meta');
-        const statLetters = document.getElementById('stat-letters');
-        const statStatus = document.getElementById('stat-status');
+        const archiveLabel = document.getElementById('archive-label');
         const btnSummon = document.getElementById('btn-summon');
 
         let selectedTag = '';
@@ -1242,14 +878,15 @@
                 const data = await res.json();
                 if (data && data.ok) {
                     const count = Number(data.totalLetters || 0);
-                    statLetters.textContent = count > 0 ? count + (count === 1 ? ' Page' : ' Pages') : 'Permanent';
-                    statStatus.textContent = 'Edge Live';
+                    if (count > 0) {
+                        archiveLabel.textContent = 'Live Archive · ' + count + (count === 1 ? ' Page' : ' Pages');
+                    }
                     if (Array.isArray(data.tags) && data.tags.length > 0) {
                         renderScentChips(data.tags);
                     }
                 }
             } catch (_) {
-                statStatus.textContent = 'Edge Ready';
+                archiveLabel.textContent = 'Live Archive';
             }
         }
 
@@ -1258,7 +895,7 @@
             isFetching = true;
             btnSummon.disabled = true;
             btnSummon.textContent = 'Listening…';
-            proseEl.classList.add('is-loading');
+            bodyEl.classList.add('is-loading');
 
             try {
                 const res = await fetch(API_BASE + '/api/fetch', {
@@ -1275,16 +912,18 @@
                     setTags(data.letter.tags || []);
                     proseEl.textContent = data.letter.content;
                     metaEl.textContent = data.fallback && selectedTag
-                        ? 'That scent faded — the cat wandered and brought a stray page from sablet.土块.art'
-                        : 'Fetched live from the archive · sablet.土块.art';
+                        ? 'That scent faded — the cat wandered and brought a stray page'
+                        : 'Fetched live from sablet.土块.art';
                 } else if (data && data.exhausted) {
                     seenIds = [];
-                    metaEl.textContent = 'You have sampled every page in this preview — tap again to circle the eaves.';
+                    metaEl.textContent = 'You have sampled every page here — tap again to circle the eaves.';
                 }
             } catch (_) {
-                metaEl.textContent = 'Live preview unreachable right now — open sablet.土块.art directly to enter.';
+                metaEl.textContent = 'Live preview unreachable — open sablet.土块.art directly to enter.';
             } finally {
-                proseEl.classList.remove('is-loading');
+                requestAnimationFrame(() => {
+                    bodyEl.classList.remove('is-loading');
+                });
                 btnSummon.disabled = false;
                 btnSummon.textContent = 'Summon Another Page';
                 isFetching = false;
@@ -1294,7 +933,6 @@
         btnSummon.addEventListener('click', summonSample);
 
         loadTelemetry().then(() => {
-            // Silently pull one real opening specimen so visitors immediately taste the archive
             summonSample();
         });
     })();
