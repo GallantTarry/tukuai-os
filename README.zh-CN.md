@@ -71,7 +71,7 @@
 - **冰晶毛玻璃 Hi-Fi 电子音乐终端**：精选 52 首曲目由 Cloudflare R2（`music.xn--udsye.art`）提供 HTTP `206` 分片流式播放，配备黑曜石微缩 CRT 动态 MV 视窗、`FLAC` / `MP3` 音质徽章、4 柱实时像素频谱、霓虹渐变填充进度/音量条，并通过 `navigator.mediaSession` 完整接管 iOS 灵动岛、锁屏界面与键盘多媒体键。
 - **全服实时协同「土块画板」**：基于 WebSocket 的多人实时共享涂鸦画板（`0~1` 归一化比例坐标、`2.5x` Retina 高分屏锐利适配与 40ms 笔触合并节流）。
 - **双重全屏跃迁动效**：5-Phile 性格胶囊花瓣聚变旋转跃迁（DOM 实时坐标起飞 + 1080 度旋转绽放 + Web Audio API 实时合成五音和弦）与名言 CRT 过载坍缩跃迁。
-- **R2 云端复古掌机厅与 3D 展厅**：29 款 GBA/SFC 经典游戏从 R2（`roms.xn--udsye.art`）直连拉取并由 EmulatorJS 原生 `IndexedDB`（`EmulatorJS-roms`）持久化缓存，内置每 30 秒自动即时存档（`tukuai-resume`）与底部果冻回弹读档提示；另含带片头 `.mp4` 预加载的 5 款自研软件展厅与 4 座 `<model-viewer>` 3D 交互场景。
+- **R2 云端复古掌机厅与 3D 展厅**：29 款 GBA/SFC 经典游戏从 R2（`roms.xn--udsye.art`）直连拉取并由 EmulatorJS 原生 `IndexedDB`（`EmulatorJS-roms`）持久化缓存，内置每 30 秒自动即时存档（`tukuai-resume`）与底部果冻回弹读档提示；另含 6 款自研软件与作品展厅与 4 座 `<model-viewer>` 3D 交互场景。
 - **飞鸽传书密函与双语技术视界**：支持多附件及 `MediaRecorder` 麦克风录音试听的密函弹窗，以及右上角时钟唤醒的 `daily.html` GitHub Blog 中英双语对照精读终端。
 
 ---
@@ -160,7 +160,7 @@ tukuai-os/
 │           └── main.js                 # 应用总装入口与浏览器 bfcache 后退状态恢复
 ├── games/                              # EmulatorJS WASM 内核与 R2 云端 ROM 自动存档承载页（emulator.html）
 ├── models/                             # 4 座基于 <model-viewer> 的沉浸式 3D GLTF 场景展厅
-└── projects/                           # 5 款自研软件与独立游戏官方展厅（含片头视频与在线说明书）
+└── projects/                           # 6 款自研软件与独立作品官方展厅（含在线说明书与媒体资源）
 ```
 
 ---

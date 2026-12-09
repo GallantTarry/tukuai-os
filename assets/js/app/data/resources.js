@@ -102,7 +102,7 @@
     //   - 第 1 个参数 `slug` ：文件夹与图标的英文小写目录名（如 `'blackhole'`、`'clod-and-gold'`）
     //   - 第 2 个参数 `name` ：卡片上显示的应用名称（如 `'BlackHole'`、`'ToolKit'`）
     //   - 第 3 个参数 `desc` ：卡片第二行的灰色副标题说明（如 `'办公辅助应用'`）
-    //   - 第 4 个参数 `opts` ：（可选，平时不用写）特殊微调项 `{ title, largeIcon }`
+    //   - 第 4 个参数 `opts` ：（可选，平时不用写）特殊微调项 `{ title, largeIcon, video }`
     //
     // 【以后怎么新增一个自研软件？】
     //   按上面约定放好 `.ico`、`index.html`、`intro.mp4` 后，在下面 `TK.data.projects` 里加一行：
@@ -115,7 +115,7 @@
         icon: `./assets/images/apps/${slug}.ico`,                 // 自动拼接图标路径
         iconClass: opts.largeIcon ? 'w-7 h-7' : 'w-6 h-6',        // 图标大小样式类
         url: `./projects/${slug}/index.html`,                     // 自动拼接应用介绍页路径
-        video: `./projects/${slug}/video/intro.mp4`               // 自动拼接片头视频路径
+        video: opts.video !== undefined ? opts.video : `./projects/${slug}/video/intro.mp4` // 自动拼接片头视频路径（传入 null 可跳过片头）
     });
 
     TK.data.projects = [
@@ -123,6 +123,7 @@
         project('toolkit', 'ToolKit', '多功能办公效率套件'),
         project('pykuai', 'PyKuai', '微内核 CLI 工作台'),
         project('kuaidrive', 'KuaiDrive', '跨网磁盘挂载工具'),
+        project('sablet', 'Sablet', '黑猫策展的匿名阅览室', {video: null}),
         project('clod-and-gold', 'Clod＆Gold', '原创独立游戏作品', {largeIcon: true})
     ];
 

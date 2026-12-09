@@ -71,7 +71,7 @@ Resource cards and media pools are driven purely by [`assets/js/app/data/resourc
 - **Crystal-Glass Hi-Fi Music Deck**: 52-track library streamed via HTTP `206` Range from Cloudflare R2 (`music.xn--udsye.art`), featuring an obsidian mini-CRT MV screen, `FLAC` / `MP3` lossless badges, live 4-bar pixel equalizer, neon-filled scrubbers, and OS-level `navigator.mediaSession` controls (iOS Dynamic Island, lock screen, media keys).
 - **Real-Time Collaborative Board**: Multi-user WebSocket graffiti canvas (`0~1` normalized coordinates, `2.5x` Retina DPR scaling, and 40ms stroke batching).
 - **Dual Full-Screen Portal Transitions**: 5-Phile petal fusion (live DOM coordinate flight + 1080-degree spin + Web Audio 5-note chord) and CRT overload implode jump.
-- **Cloud-Backed WebAssembly Arcade & 3D Gallery**: 29 GBA/SFC classics fetched from R2 (`roms.xn--udsye.art`) and cached by EmulatorJS `IndexedDB` (`EmulatorJS-roms`), paired with 30-second auto-save snapshots (`tukuai-resume`) and spring-jelly resume toasts; plus 5 software showcases with `.mp4` intros and 4 `<model-viewer>` 3D scenes.
+- **Cloud-Backed WebAssembly Arcade & 3D Gallery**: 29 GBA/SFC classics fetched from R2 (`roms.xn--udsye.art`) and cached by EmulatorJS `IndexedDB` (`EmulatorJS-roms`), paired with 30-second auto-save snapshots (`tukuai-resume`) and spring-jelly resume toasts; plus 6 software showcases and 4 `<model-viewer>` 3D scenes.
 - **Pigeon Mail & Bilingual Tech Reader**: Attachment + `MediaRecorder` voice-note mail modal and `daily.html` bilingual GitHub Blog reader.
 
 ---
@@ -160,7 +160,7 @@ tukuai-os/
 │           └── main.js                 # Root Vue app assembly & bfcache state restoration
 ├── games/                              # EmulatorJS WASM cores & R2-backed IndexedDB save host (emulator.html)
 ├── models/                             # 4 interactive <model-viewer> 3D GLTF scenes
-└── projects/                           # 5 standalone software showcases with intro videos & manuals
+└── projects/                           # 6 standalone software showcases with manuals & media
 ```
 
 ---
