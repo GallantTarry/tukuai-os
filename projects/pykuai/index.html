@@ -1401,17 +1401,20 @@
         });
     });
 
-    // --- 5. Fetch Real PyPI Installs ---
+</script>
+<script type="module">
+    import kf from 'https://cdn.jsdelivr.net/gh/GallantTarry/kuaifetch@main/kuaifetch.min.js';
+
     (async function loadPyPiStats() {
         const badgeTotal = document.getElementById('badge-total');
         const badgeToday = document.getElementById('badge-today');
         if (!badgeTotal || !badgeToday) return;
 
         try {
-            // Fetch real non-mirror data via your Cloudflare Worker
-            const res = await fetch('https://pykuai.xn--udsye.art');
-            if (!res.ok) throw new Error('Network response error');
-            const json = await res.json();
+            const json = await kf('https://pykuai.xn--udsye.art', {
+                responseType: 'json',
+                retry: 2
+            });
 
             if (json && json.data && json.data.length > 0) {
                 const totalInstalls = json.data.reduce((sum, item) => sum + item.downloads, 0);
